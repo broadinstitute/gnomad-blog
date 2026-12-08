@@ -1,5 +1,5 @@
 ---
-title: 
+title: On gnomAD Browser Performance and Bots
 date: 2026-12-11
 order: 1
 categories:
@@ -10,12 +10,15 @@ authors:
   - Joshua Nadeau
 ---
 
+### 
 
 Over the last few months, we've had more reports from users about gnomAD Browser slowness or unavailability, and we have seen in our metrics more regular periods of time in which the browser's backend performance is degraded. If you have noticed general slowness within the browser, or feel as though you have gotten the "Service overloaded" message more often than usual, we hear you. In this post we aim to share what we have been seeing, how that affects our users, what we have done so far, and what we plan to do, to help alleviate this issue.
 
 <!-- end_excerpt -->
 
-## Traffic to the gnomAD browser
+</br >
+
+### Traffic to the gnomAD browser has increased
 
 In general, the amount of traffic hitting the gnomAD browser has risen over time. Traffic can be grouped in many ways, one such way is to divide it into "Frontend traffic" and "Direct API traffic". This is because in addition to using the frontend (the gnomAD browser website) as a graphical way to explore and use the data within a web browser, we also allow users to query our API directly, and receive data back programmatically, without going through our frontend.
 
@@ -31,10 +34,12 @@ This figure demonstrates that in addition to a steadily rising amount of fronten
 
 For a few reasons, not all of the traffic here actually made it to our servers, and this chart only represents frontend traffic, and doesn't include the Direct API traffic. Still, this is illustrative of a few patterns we see. At times, traffic that we strongly believe is automated far outpaces what we believe to be real traffic. Generally speaking, increased traffic is not necessarily a problem, but it can become a problem when the gnomAD browser is receiving more traffic than it can handle in a given amount of time.
 
-## How does this affect users
+</br >
+
+### How does this affect users
 
 The most obvious way increases in traffic affect users happens when the gnomAD browser is being hit with a particularly large surge in traffic. All incoming traffic get added to a queue, and if the queue becomes too long, we reject any additional traffic with the "Service overloaded" message.
-##### TK: EDIT THIS ONE
+
 The more common but less immediately obvious way this manifests is by the gnomAD Browser generally "feeling slow". Since all incoming traffic gets added to a shared queue, if a large amount of incoming requests are causing a consistent queue, any new request from a user has to wait for its turn in the queue. 
 
 Below is a demonstrative figure showing how traffic affects users.
@@ -42,24 +47,24 @@ Below is a demonstrative figure showing how traffic affects users.
 <div style="margin-left: 4rem;">
     <figure>
         <img alt="Figure showing how increased demand effects the browser's performance in terms of slowness and 'Service overloaded' messages" src="../images/2026/12/02_illustrative_demand_and_capacity.png">
-        <!-- <figcaption>gnomAD Browser weekly page view</figcaption> -->
     </figure>
 </div>
 
 If the gnomAD browser can work through the queued up traffic, response times will get faster, and performance will return back to normal. If the incoming traffic continues to be elevated, or if it increases, it can cause the queue to build up to the point at which the browser feels slow, and eventually to the point at which we have to shed load by telling new traffic "Service overloaded".
 
-##  What's happening
+</br >
+
+###  What's happening: Demand is greater than Capacity
 
 Due to the factors discussed above regarding how the browser handles traffic, and the observed increases in what we strongly suspect to be automated traffic, we see that far more often, the amount incoming traffic to the gnomAD Browser is exceeding the amount of traffic that it can handle. In other words, the demand on the servers is exceeding the capacity of the servers.
 
-#### Demand > Capacity
-
 It is clear that the increased demand, both the steadily rising 'real' usage of the browser, and the dramatic increase in scripted or automated traffic, is not going to go away. For a while, the capacity of our servers was greater than the demand. This is increasingly no longer the case, and it means that we have to make changes to either reduce demand, or increase capacity, in order to restore or improve performance of the browser.
 
-## Reduce demand
+</br >
+
+### Reduce demand
 
 One of the levers that we can pull is the ability to reduce demand on the browser by targeted measures. In 2025, the Wikimedia foundation stated that "[65% of our most expensive traffic comes from bots](https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/?utm_source=chatgpt.com)". In our experience, we have also seen a dramatic increase in the amount of bot traffic, and it has only continued to increase since April of 2025. Below is a illustrative figure showing a period of typical traffic hitting the gnomAD Browser.
-#### FIGURE: `typical_day_requests_smoothed`
 
 <div style="margin-left: 4rem;">
     <figure>
@@ -70,7 +75,6 @@ One of the levers that we can pull is the ability to reduce demand on the browse
 In this figure, the height of the chart represents the total traffic hitting the browser. The blue portion is what actually makes it to the servers, and the orange portion has been blocked by a set of rules that we have created, maintain, and update, that aim to catch automated traffic and reject it before it gets to us. In this figure, the rules are doing an imperfect, but decent, job at reducing and smoothing out the demand on the browser.
 
 Below is another figure which demonstrates a period of time in which our existing rules were not enough to catch incoming suspected automated traffic.
-#### FIGURE: `automated_bursts_day_smoothed`
 
 <div style="margin-left: 4rem;">
     <figure>
@@ -81,7 +85,6 @@ Below is another figure which demonstrates a period of time in which our existin
 In this figure, there are a few periods in which a large amount traffic made it to our servers unblocked. At both spikes, we added additional rules to catch the incoming traffic. For the first spike, the rules we added ended up catching some real users, preventing them from using the browser. This was not acceptable, so we reverted those rules, only for the traffic to rise dramatically again right after, at which point we applied a different set of rules.
 
 Here is one additional figure, in which after adding a new rule to block this wave of automated traffic, a clear retry pattern can be seen in the data.
-#### FIGURE: `blocking_and_retries_smoothed`
 
 <div style="margin-left: 4rem;">
     <figure>
@@ -93,11 +96,13 @@ In this figure, we were able to identify a particular characteristic of this tra
 
 In general, this is getting harder to do. Botnets crawling websites often use [residential IP proxies](https://blog.cloudflare.com/residential-proxy-bot-detection-using-machine-learning/?utm_source=chatgpt.com#residential-ip-proxies), causing their traffic to blend in to real traffic. Residential IP proxies make targeted rules to ban the botnets difficult, and it can lead to the banning of real users by accident. Increasingly, we observe that more of the automated traffic hitting the gnomAD Browser appears to be more sophisticated botnets using residential IP proxies, which means issuing new targeted rules to ban bot traffic has become more difficult over time.
 
-This is a particular frustration for the gnomAD team, because all of our data is [free to download](https://gnomad.broadinstitute.org/data). Rather than botnets systematically hitting every variant, gene, and region, across all of our datasets, we would strongly prefer they download our data once. In practice, to enforce this we try to targeted rate limits against the botnets, but false positives (in which we rate limit real users) are a huge concern. 
+This is a particular frustration for the gnomAD team, because all of our data is [free to download](https://gnomad.broadinstitute.org/data). Rather than botnets systematically hitting every variant, gene, and region, across all of our datasets, we would strongly prefer they download our data once. In practice, to enforce this we try to implement targeted rate limits against the botnets, but false positives (in which we rate limit real users) are a major concern. We have on several occasions, had to reverse targeted throttles that caught a major surge in traffic from botnets, but also caught some real users.
 
 There are a few other things we can try on this front, including issuing captchas for suspected bot traffic, by paying for a service. In general, while have been, and continue to continue reducing demand from traffic that is clearly automated, we also want to focus more on the capacity side to systematically improve this.
 
-## Increase capacity
+</br >
+
+### Increase capacity
 
 If we increase the capacity sufficiently, we could get to a point where we can just handle a greater volume of requests. To increase capacity, there are many things we could do. A few things we're looking at are making each request take less work to perform, using different systems and techniques that make the work that we do have to do more efficient, and possibly adjusting the scale, or ability to scale, of our system.
 
@@ -105,8 +110,14 @@ So far, to increase capacity with our existing system, we have issued several sm
 
 While these have had a positive impact, there remain many challenges, a major one being that different types of requests cause our server to do a different amount of work. For example a single variant page, versus all of the variants, coverage and gene information for the BRCA1 gene page. Due to the existince of several larger challenges, our top priority is the continued work on a larger change to our existing backend, that will help address these challenges. We are prioritizing this, and are optimistic that it can help increase the capacity of the gnomAD Browser in a more thorough way.
 
-## Going forward
+</br >
+
+### Going forward
 
 We understand, and hear from our users, that the performance of the gnomAD Browser has increased as a pain point for users over the last year, and in particular in the last few months. We are continuing to monitor incoming strongly suspected bot traffic and add additional rules to catch and prevent large scale automated traffic from degrading service for normal users. We are also continuing to work on more fundamental improvements to the gnomAD Browser as a top priority. 
 
 Thank you to everyone who has submitted feedback regarding this, we hear you, and thank you for your continued patience as we work on this.
+
+</br >
+</br >
+</br >
