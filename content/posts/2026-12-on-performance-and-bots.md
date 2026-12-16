@@ -6,8 +6,8 @@ categories:
   - Announcements
 authors:
   - Riley Grant
-  - Katherine Chao
   - Joshua Nadeau
+  - Katherine Chao
 ---
 
 ### 
