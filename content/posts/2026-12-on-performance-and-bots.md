@@ -30,7 +30,7 @@ Below is a figure that shows the average traffic per week. Note that, for a few 
     </figure>
 </div>
 
-This figure demonstrates that in addition to a steadily rising amount of frontend traffic, we have seen discrete spikes in what we strongly suspect is bot traffic. The scale of the suspected bot traffic is on such a different level than our typical traffic that it makes the rising 'typical' traffic look almost flat. 
+This figure demonstrates that in addition to a steadily rising amount of frontend traffic, we have seen discrete spikes in what we strongly suspect is bot traffic. The scale of the suspected bot traffic is on such a different level than our typical traffic that it makes the rising "typical" traffic look almost flat. 
 
 As this chart also illustrates, traffic that we strongly believe is automated sometimes far outpaces what we believe to be real traffic. Generally speaking, increased traffic is not necessarily a problem, but it can become a problem when the gnomAD browser is receiving more traffic than it can handle in a given amount of time.
 
@@ -92,7 +92,7 @@ Here is one additional figure which illustrates a clear retry pattern after we b
     </figure>
 </div>
 
-As this figure shows, we were able to identify a particular characteristic of this traffic and block it. Immediately after blocking it, traffic levels returned to a sustainable level, and performance of the browser returned to normal. However, there were two retry patterns afterwards, despite the fact that this traffic came from a massively distributed set of IPs all making one single request.
+As this figure shows, we were able to identify a particular characteristic of this traffic and block it. Immediately after blocking it, traffic levels returned to a sustainable level, and performance of the browser returned to normal. However, there was a clear retry patterns afterwards, despite the fact that this traffic came from a massively distributed set of IPs all making one single request. This very strongly suggests this was highly distributed automatic traffic.
 
 In general, blocking automated traffic is becoming more difficult. Automated crawling of websites can be accomplished through use of [residential IP proxies](https://blog.cloudflare.com/residential-proxy-bot-detection-using-machine-learning/?utm_source=chatgpt.com#residential-ip-proxies), causing this traffic to blend in to real traffic. Residential IP proxies make targeted rules to ban the automated traffic difficult, and it can lead to the banning of real users by accident. Increasingly, we observe that more of the automated traffic hitting the gnomAD Browser appears to be more sophisticated, distributed traffic that appears to be using residential IP proxies, which means issuing new targeted rules to ban bot traffic has become more difficult over time.
 
@@ -108,7 +108,7 @@ If we increase the capacity sufficiently, we could get to a point where we can j
 
 So far, to increase capacity with our existing system, we have issued several smaller, targeted patches that have had a positive impact on our ability to serve traffic. These include fixing of rare cases that would cause a server to hang or crash (these rare cases happened more frequently with bots systematically hitting every region in the genome), restoring and increasing new guards against expensive requests, and working to further tune the configuration of our system. These are small, but for their size, relatively high impact changes that were made after closely inspecting the metrics and data we get from our servers.
 
-While these have had a positive impact, there remain many challenges, a major one being that different types of requests cause our server to do a different amount of work. For example a single variant page, versus all of the variants, coverage and gene information for the BRCA1 gene page. Due to the existence of several larger challenges, our top priority is the continued work on a larger change to our existing backend that will help address these challenges. We are prioritizing this, and are optimistic that it can help increase the capacity of the gnomAD Browser in a more thorough way.
+While these have had a positive impact, there remain many challenges, a major one being that different types of requests cause our server to do a different amount of work. For example, consider loading a single variant page, versus the BRCA1 gene page, which contains several thousand variants, many kilobases of coverage, and BRCA1's gene annotations. Due to the existence of several larger challenges, our top priority is the continued work on a larger change to our existing backend that will help address these challenges. We are prioritizing this, and are optimistic that it can help increase the capacity of the gnomAD Browser in a more thorough way.
 
 </br >
 
