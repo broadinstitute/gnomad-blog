@@ -78,7 +78,7 @@ Below is another figure which demonstrates a period of time in which our existin
 
 <div style="margin-left: 4rem;">
     <figure>
-        <img alt="Figure showing a period of time in which existing rules were not sufficient to catch scripted traffic" src="../images/2026/12/04_uncaught_bursts_of_traffic.png">
+        <img alt="Figure showing a period of time in which existing rules were not sufficient to catch scripted traffic" src="../images/2026/12/04_day_with_bursts_of_traffic.png">
     </figure>
 </div>
 
