@@ -12,7 +12,7 @@ authors:
 
 ### 
 
-Over the last few months, we've had more reports from users about gnomAD Browser slowness or unavailability, and we have seen in our metrics more frequent periods of time in which the browser's backend performance is degraded. If you have noticed general slowness within the browser, or feel as though you have gotten the "Service overloaded" message more often than usual, we hear you. In response to large increases in traffic suspected bot traffic, we have been working to reduce demand and increase capacity of the gnomAD Browser to better handle the heightened usage. In this post, we aim to share what we have been seeing, how that affects our users, what we have done so far, and what we plan to do to help alleviate this issue.
+Over the last few months, we've had more reports from users about gnomAD Browser slowness or unavailability, and we have seen in our metrics more frequent periods of time in which the browser's backend performance is degraded. If you have noticed general slowness within the browser, or feel as though you have gotten the "Service overloaded" message more often than usual, we hear you. In response to large increases in suspected bot traffic, we have been working to reduce demand and increase capacity of the gnomAD Browser to better handle the heightened usage. In this post, we aim to share what we have been seeing, how that affects our users, what we have done so far, and what we plan to do to help alleviate this issue.
 
 <!-- end_excerpt -->
 
