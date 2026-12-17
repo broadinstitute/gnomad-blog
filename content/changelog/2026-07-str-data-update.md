@@ -69,8 +69,6 @@ This minor update to the [gnomAD TR pages](https://gnomad.broadinstitute.org/sho
 
   ![Read visualization of the same EP400 sample using the narrower locus definition](../images/2026/ep400-sample-readviz-narrow-definition.png)
 
-<!-- end_excerpt -->
-
 **Site Updates**
 
 - Added a data-version label to the TR pages.
