@@ -18,9 +18,9 @@ Over the last few months, we've had more reports from users about gnomAD Browser
 
 </br >
 
-### Traffic to the gnomAD browser has increased
+### Traffic to the gnomAD Browser has increased
 
-In general, the amount of traffic hitting the gnomAD browser has risen over time. Traffic can be grouped in many ways; one such way is to divide it into "Frontend traffic" and "Direct API traffic". This is because, in addition to using the frontend (the gnomAD browser website) as a graphical way to explore and use the data within a web browser, we also allow users to query our API directly and receive data back programmatically, without going through our frontend.
+In general, the amount of traffic hitting the gnomAD Browser has risen over time. Traffic can be grouped in many ways; one such way is to divide it into "Frontend traffic" and "Direct API traffic". This is because, in addition to using the frontend (the gnomAD Browser website) as a graphical way to explore and use the data within a web browser, we also allow users to query our API directly and receive data back programmatically, without going through our frontend.
 
 Below is a figure that shows the average traffic per week. Note that, for a few reasons, not all of the traffic here actually made it to our servers, and this figure only represents frontend traffic; it does not include the direct API traffic.
 
